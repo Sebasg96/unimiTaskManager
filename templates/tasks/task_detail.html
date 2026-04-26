@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <!-- Back link -->
+        <a href="{% url 'task_list' %}" class="text-decoration-none mb-3 d-inline-block">
+            <i class="bi bi-arrow-left me-1"></i>Volver a la lista
+        </a>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h3 class="mb-0 fw-bold">{{ task.title }}</h3>
+                <div>
+                    <a href="{% url 'task_update' task.pk %}" class="btn btn-sm btn-outline-primary me-1">
+                        <i class="bi bi-pencil me-1"></i>Editar
+                    </a>
+                    <a href="{% url 'task_delete' task.pk %}" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash me-1"></i>Eliminar
+                    </a>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <!-- Status & Priority Badges -->
+                <div class="mb-4">
+                    {% if task.status == 'pending' %}
+                        <span class="badge bg-warning text-dark fs-6 me-2">
+                            <i class="bi bi-clock me-1"></i>Pendiente
+                        </span>
+                    {% elif task.status == 'in_progress' %}
+                        <span class="badge bg-info fs-6 me-2">
+                            <i class="bi bi-arrow-repeat me-1"></i>En Progreso
+                        </span>
+                    {% elif task.status == 'completed' %}
+                        <span class="badge bg-success fs-6 me-2">
+                            <i class="bi bi-check-circle me-1"></i>Completada
+                        </span>
+                    {% endif %}
+
+                    {% if task.priority == 'high' %}
+                        <span class="badge bg-danger fs-6">
+                            <i class="bi bi-exclamation-triangle me-1"></i>Prioridad Alta
+                        </span>
+                    {% elif task.priority == 'medium' %}
+                        <span class="badge bg-warning text-dark fs-6">
+                            <i class="bi bi-dash-circle me-1"></i>Prioridad Media
+                        </span>
+                    {% elif task.priority == 'low' %}
+                        <span class="badge bg-secondary fs-6">
+                            <i class="bi bi-arrow-down me-1"></i>Prioridad Baja
+                        </span>
+                    {% endif %}
+
+                    {% if task.is_overdue %}
+                        <span class="badge bg-danger fs-6 ms-2">
+                            <i class="bi bi-alarm me-1"></i>Vencida
+                        </span>
+                    {% endif %}
+                </div>
+
+                <!-- Description -->
+                {% if task.description %}
+                <div class="mb-4">
+                    <h6 class="fw-bold text-muted">Descripción</h6>
+                    <p class="mb-0">{{ task.description|linebreaks }}</p>
+                </div>
+                {% endif %}
+
+                <hr>
+
+                <!-- Details -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <h6 class="fw-bold text-muted"><i class="bi bi-person me-1"></i>Creado por</h6>
+                            <p>{{ task.created_by.username }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <h6 class="fw-bold text-muted"><i class="bi bi-person-check me-1"></i>Asignado a</h6>
+                            <p>{{ task.assigned_to.username|default:"Sin asignar" }}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <h6 class="fw-bold text-muted"><i class="bi bi-calendar me-1"></i>Fecha límite</h6>
+                            <p>
+                                {% if task.due_date %}
+                                    {% if task.is_overdue %}
+                                        <span class="text-danger fw-bold">{{ task.due_date }}</span>
+                                    {% else %}
+                                        {{ task.due_date }}
+                                    {% endif %}
+                                {% else %}
+                                    <span class="text-muted">Sin fecha límite</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="mb-3">
+                            <h6 class="fw-bold text-muted"><i class="bi bi-clock-history me-1"></i>Creada</h6>
+                            <p>{{ task.created_at }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <h6 class="fw-bold text-muted"><i class="bi bi-pencil-square me-1"></i>Última actualización</h6>
+                            <p>{{ task.updated_at }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

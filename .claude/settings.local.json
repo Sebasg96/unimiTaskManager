@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(\"venv/Scripts/python.exe\" manage.py test accounts.tests.test_views.ProfileViewTest tasks.tests.test_views.TaskListViewTest.test_search_filter_no_results --verbosity=2)"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(\"venv/Scripts/python.exe\" manage.py test)",
+      "Bash(\"venv/Scripts/python.exe\" manage.py test tasks.tests.test_views.TaskListViewTest.test_status_filter_pending --verbosity=2)"
+    ]
+  }
+}
